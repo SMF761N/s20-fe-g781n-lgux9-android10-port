@@ -1,0 +1,8 @@
+# S20FE port: loaded by init from /debug_ramdisk (force_debuggable), overrides system props
+ro.debuggable=1
+ro.secure=0
+ro.adb.secure=0
+service.adb.root=1
+persist.sys.usb.config=mtp,adb
+persist.sys.disable_rescue=true
+ro.force.debuggable=1

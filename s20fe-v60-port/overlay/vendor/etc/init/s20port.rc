@@ -1,0 +1,24 @@
+# S20 FE (SM-G781N) <- LG V60 port: glue between the LG system and the Samsung vendor
+
+# configfs USB (and therefore adb) must come up even if the framework never starts
+on boot
+    setprop sys.usb.configfs 1
+
+# Samsung's MTP gadget driver (mtpg) exposes /dev/usb_mtp_gadget; LG/AOSP MtpServer opens /dev/mtp_usb
+on early-boot
+    symlink /dev/usb_mtp_gadget /dev/mtp_usb
+
+# LG HALs keep state under /mnt/vendor/persist-lg; back it with /data
+on post-fs-data
+    mkdir /data/vendor/persist-lg 0771 system system
+    mkdir /data/vendor/persist-lg/property 0771 system system
+    mkdir /mnt/vendor/persist-lg 0771 system system
+    mount none /data/vendor/persist-lg /mnt/vendor/persist-lg bind
+
+# LG BT stack reads its address via ftmitem (no ftm partition here) and then falls back to
+# persist.service.bdroid.bdaddr: feed it Samsung's factory BT MAC from efs
+service s20port-btaddr /vendor/bin/sh /vendor/bin/s20port_btaddr.sh
+    class main
+    user root
+    oneshot
+    seclabel u:r:su:s0

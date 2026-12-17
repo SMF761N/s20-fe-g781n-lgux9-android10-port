@@ -1,0 +1,3 @@
+# values forced when importing the LG vendor props
+# no second screen on the S20 FE
+ro.vendor.lge.feature.multi_display=false

@@ -1,0 +1,9 @@
+# LG OEM AIDs (V60 /vendor/etc/group,passwd) missing from the Samsung vendor.
+# Without them zygote's setgroups() fails for every app that has an LG permission.
+# name gid   (5005 collides with Samsung's vendor_asf_fileshare; lookups are by name, so both work)
+vendor_lgapps 5000
+vendor_lgdrm 5001
+vendor_lgdrm_acc 5002
+vendor_eas 5005
+vendor_imsvt 5014
+vendor_smartshare 5903

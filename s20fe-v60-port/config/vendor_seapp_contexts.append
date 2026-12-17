@@ -1,0 +1,7 @@
+
+# ==== S20FE port: LG OEM-uid apps (from V60 vendor_seapp_contexts; only domains/types present here) ====
+user=VENDOR_SMARTSHARE seinfo=platform domain=platform_app type=app_data_file
+user=VENDOR_IMSVT seinfo=platform name=com.lge.imsvt domain=platform_app type=app_data_file
+user=VENDOR_EAS seinfo=platform domain=platform_app type=app_data_file
+user=VENDOR_LGAPPS seinfo=platform domain=platform_app type=app_data_file
+user=VENDOR_LGDRM seinfo=platform name=com.lge.drmservice domain=platform_app type=app_data_file
